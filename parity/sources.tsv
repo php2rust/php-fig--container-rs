@@ -1,0 +1,4 @@
+# rust file	package	upstream path	reference
+crates/psr-container/src/lib.rs	psr/container	src/ContainerInterface.php	c71ecc56dfe541dbd90c5360474fbc405f8d5963
+crates/psr-container/src/lib.rs	psr/container	src/ContainerExceptionInterface.php	c71ecc56dfe541dbd90c5360474fbc405f8d5963
+crates/psr-container/src/lib.rs	psr/container	src/NotFoundExceptionInterface.php	c71ecc56dfe541dbd90c5360474fbc405f8d5963

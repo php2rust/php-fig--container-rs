@@ -1,13 +1,33 @@
-[package]
-name = "psr-container"
-version = "0.1.0"
-edition = "2024"
-license = "MIT"
-publish = false
-description = "Port of psr/container (PSR-11): ContainerInterface and its two exception interfaces"
+[workspace]
+members = ["crates/psr-container"]
+resolver = "3"
 
-[dependencies]
-php-value = { workspace = true }
+[workspace.dependencies]
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "4585a15ed0263257317cdf818ebcad7ed7542db8" }
 
-[lints]
-workspace = true
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Pedantic lints that only add noise to a port.
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+# Port rules (AGENTS.md): no panics on external input, no stubs or debug
+# output left behind. Tests may unwrap (clippy.toml).
+unwrap_used = "warn"
+expect_used = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "deny"
+print_stdout = "warn"
+# Converter contract 0.1, section 3: never hold a lock across `.await`.
+await_holding_lock = "deny"
+
+# Keep source locations for normal development without full debug symbols.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"
+
