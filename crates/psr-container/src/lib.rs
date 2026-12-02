@@ -15,7 +15,8 @@
 
 #![forbid(unsafe_code)]
 
-use std::sync::Arc;
+use std::error::Error;
+use std::sync;
 
 use php_value::Value;
 
@@ -31,7 +32,11 @@ pub const CONTAINER_EXCEPTION_INTERFACE: &str = "Psr\\Container\\ContainerExcept
 pub const NOT_FOUND_EXCEPTION_INTERFACE: &str = "Psr\\Container\\NotFoundExceptionInterface";
 
 /// A thrown `\Throwable`, shared as a PHP exception object is.
-pub type Throwable = Arc<dyn std::error::Error + Send + Sync + 'static>;
+#[expect(
+    clippy::disallowed_types,
+    reason = "a thrown PHP exception object is shared by every holder of it"
+)]
+pub type Throwable = sync::Arc<dyn Error + Send + Sync + 'static>;
 
 /// `ContainerInterface`: a container that exposes its entries.
 pub trait ContainerInterface: Send + Sync {
