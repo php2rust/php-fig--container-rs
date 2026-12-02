@@ -21,5 +21,21 @@ documented scope.
 
 An unofficial partial Rust port of [php-fig/container](https://github.com/php-fig/container). See the [crate README](crates/psr-container/README.md) and parity metadata for scope and upstream revision.
 
+## Checks
+
+There is no hosted CI. Run every gate locally, from any directory:
+
+```sh
+python scripts/port_check.py
+```
+
+It runs `cargo +nightly fmt --check` (rustfmt.toml has nightly-only options),
+clippy with `-D warnings` (the workspace has no optional features, so
+this covers `--all-features`), `cargo test --workspace --all-features`,
+the script tests and the sources, parity and classes checks.
+It reuses `dev_check.py full`, which runs the same with
+the pinned toolchain's `cargo fmt`. Every check runs even after a
+failure; the failures are listed at the end.
+
 Not affiliated with or endorsed by PHP-FIG. See LICENSE and LICENSE-UPSTREAM for copyright and license notices.
 
