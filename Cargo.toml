@@ -3,7 +3,7 @@ members = ["crates/psr-container"]
 resolver = "3"
 
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "27c43aa41360132db7a8d5778a6a184dc23d7226" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "152bb9d1ddbea3cc2223688fbbdd1a752adc9066" }
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust-compatibility-tools, plus the Google Rust style
