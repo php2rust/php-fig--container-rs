@@ -1,13 +1,20 @@
 [package]
-name = "psr-container"
-version = "0.1.0"
+name = "php2rs-php-fig-container"
+# This crate's own version, then the version of psr/container it ports.
+version = "0.1.0+2.0.2"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of psr/container (PSR-11): ContainerInterface and its two exception interfaces"
+description = "Port of psr/container to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/php-fig--container-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "psr", "container"]
+include = ["/src", "/README.md", "/LICENSE*"]
 
 [dependencies]
-php-value = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["value"] }
 
 [lints]
 workspace = true
