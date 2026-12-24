@@ -18,7 +18,7 @@
 use std::error::Error;
 use std::sync;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 /// `Psr\Container\ContainerInterface`.
 pub const CONTAINER_INTERFACE: &str = "Psr\\Container\\ContainerInterface";

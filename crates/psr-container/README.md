@@ -1,6 +1,6 @@
 # PSR-11 container interface
 
-Private workspace crate: a port of `psr/container` 2.0.2 (`c71ecc56`), as
+A port of `psr/container` 2.0.2 (`c71ecc56`), as
 installed by symfony/demo. MIT; psr/container copyright container-interop
 and PHP Framework Interoperability Group. Unofficial.
 
