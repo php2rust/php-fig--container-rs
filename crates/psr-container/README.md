@@ -6,7 +6,7 @@ and PHP Framework Interoperability Group. Unofficial.
 
 | Contract | Source | Evidence |
 |---|---|---|
-| `ContainerInterface::get(id)` returns an entry (a php-value `Value`) or an error; `has(id)` says whether there is one | `ContainerInterface.php` | Used by http-kernel's `ContainerControllerResolver` and its upstream tests |
+| `ContainerInterface::get(id)` returns an entry (a php-value `Value`) or an error; `has(id)` says whether there is one | `ContainerInterface.php` | `tests/main.rs` implements it |
 | The names of `ContainerExceptionInterface` and `NotFoundExceptionInterface`, for implementations' `instanceof` | `ContainerExceptionInterface.php`, `NotFoundExceptionInterface.php` | Constants only |
 
 The package has no PHPUnit tests upstream (`parity/psr/container.tsv` is
